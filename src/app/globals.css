@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+@theme {
+  --color-forest: #336699;
+  --color-forest-deep: #012552;
+  --color-gold: #F1C65C;
+  --color-gold-light: #F7D77E;
+  --color-ivory: #F4F5F6;
+  --color-editorial: #FFFFFF;
+  --color-charcoal: #252A2E;
+  --color-muted: #68727B;
+  --font-serif: var(--font-libre), Georgia, serif;
+  --font-sans: var(--font-source), Arial, sans-serif;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #ffffff;
+  color: #252a2e;
+  font-family: var(--font-source), Arial, sans-serif;
+}
+
+::selection {
+  background: #f1c65c;
+  color: #012552;
+}
+
+/* The public interface follows the reference institution's predominantly
+   sans-serif editorial voice; the serif is reserved for the wordmark and
+   selected long-form reading contexts. */
+.font-serif-display {
+  font-family: var(--font-source), Arial, sans-serif;
+  letter-spacing: -.025em;
+}
+
+.logo-wordmark {
+  font-family: var(--font-cinzel), var(--font-libre), Georgia, serif;
+  letter-spacing: .025em;
+}
+
+.small-caps {
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  font-weight: 700;
+  font-size: .72rem;
+}
+
+.editorial-copy {
+  font-family: var(--font-source), Arial, sans-serif;
+  line-height: 1.72;
+}
+
+.hero-vignette {
+  background:
+    linear-gradient(90deg, rgba(1,37,82,.88), rgba(1,37,82,.34) 42%, rgba(1,37,82,.16)),
+    linear-gradient(0deg, rgba(0,0,0,.94), rgba(1,37,82,.34) 43%, rgba(1,37,82,.2));
+}
+
+.image-grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: .08;
+  background-image: radial-gradient(rgba(255,255,255,.7) .55px, transparent .55px);
+  background-size: 3px 3px;
+  mix-blend-mode: overlay;
+}
+
+.gold-rule {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #f1c65c, transparent);
+}
+
+.institutional-shadow {
+  box-shadow: 0 12px 34px rgba(1, 37, 82, .12);
+}
+
+.progression-line::before {
+  content: "";
+  position: absolute;
+  top: 2rem;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: rgba(51,102,153,.28);
+}
+
+.reference-panel {
+  background: #f3f3f3;
+  border: 1px solid #e5e5e5;
+}
+
+.reference-button {
+  border: 1px solid #9ca3a8;
+  color: #2e3438;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  font-weight: 700;
+  font-size: .75rem;
+}
+
+@media (max-width: 767px) {
+  .progression-line::before { display: none; }
+}
